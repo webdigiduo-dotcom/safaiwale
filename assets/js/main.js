@@ -675,6 +675,54 @@
   })();
 
   /* ------------------------------------------------------------------------
+     Video band: muted autoplay loop, only while on screen
+     The file downloads the first time the band nears the viewport.
+     With reduced motion it waits on the poster until someone presses play.
+     ------------------------------------------------------------------------ */
+  (() => {
+    const band = $('[data-vband]');
+    if (!band) return;
+    const video = $('[data-vband-video]', band);
+    const toggle = $('[data-vband-toggle]', band);
+    let stopped = reduced;
+    let inView = false;
+
+    video.removeAttribute('controls');
+    video.muted = true; // the property, not just the attribute, is what autoplay rules check
+    toggle.hidden = false;
+
+    function render() {
+      const playing = !video.paused;
+      band.classList.toggle('is-stopped', !playing);
+      toggle.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+    }
+
+    function update() {
+      if (inView && !stopped && !document.hidden) {
+        const p = video.play();
+        // Blocked autoplay (e.g. iOS Low Power Mode): fall back to the play button.
+        // AbortError just means we paused before playback began, so ignore it.
+        if (p) p.catch((err) => { if (err.name === 'NotAllowedError') { stopped = true; render(); } });
+      } else if (!video.paused) {
+        video.pause();
+      }
+    }
+
+    video.addEventListener('play', render);
+    video.addEventListener('pause', render);
+    toggle.addEventListener('click', () => { stopped = !video.paused; update(); });
+    document.addEventListener('visibilitychange', update);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); }, { rootMargin: '200px 0px' }).observe(band);
+    } else {
+      inView = true;
+      update();
+    }
+    render();
+  })();
+
+  /* ------------------------------------------------------------------------
      Small things
      ------------------------------------------------------------------------ */
   const year = $('[data-year]');

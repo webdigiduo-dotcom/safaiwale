@@ -364,6 +364,21 @@
       </div>
     </section>
 
+    <!-- ============ VIDEO BAND ============ -->
+    <!-- Muted, looping, plays only while on screen (main.js). preload="none" keeps the
+         3 MB file off the first page load. "controls" is a no-JavaScript fallback; the script removes it. -->
+    <section class="vband" aria-label="Our cleaning crew at work" data-vband>
+      <video class="vband__video" muted loop playsinline preload="none" controls
+             poster="assets/img/mopping-crew-poster.jpg" width="1280" height="720"
+             aria-label="A cleaning crew in uniform mopping a commercial kitchen floor" data-vband-video>
+        <source src="assets/video/mopping-crew.mp4" type="video/mp4">
+      </video>
+      <button class="vband__toggle" type="button" aria-label="Play video" data-vband-toggle hidden>
+        <svg class="ico ico--pause"><use href="#i-pause"/></svg>
+        <svg class="ico ico--play"><use href="#i-play"/></svg>
+      </button>
+    </section>
+
     <!-- ============ SERVICES ============ -->
     <section class="section services" id="services" aria-labelledby="services-title">
       <div class="container">

@@ -402,6 +402,41 @@ html:not(.js) .slider__bar { display: none; }
 .slider.is-stopped .slider__btn .ico--play { display: block; }
 
 /* --------------------------------------------------------------------------
+   Video band: full-bleed 16:9, capped so it never outgrows the screen
+   -------------------------------------------------------------------------- */
+.vband { position: relative; background: var(--navy-900); overflow: hidden; }
+.vband__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 88vh;
+  max-height: 88svh;
+  object-fit: cover;
+  object-position: 50% 45%;
+  background: var(--navy-900);
+}
+.vband__toggle {
+  position: absolute;
+  right: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
+  bottom: clamp(14px, 2.4vw, 28px);
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff;
+  background: rgba(14, 27, 54, .45);
+  border: 1px solid rgba(255, 255, 255, .3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color .25s, color .25s, border-color .25s, transform .25s var(--ease);
+}
+.vband__toggle[hidden] { display: none; }
+.vband__toggle:hover { background: #fff; border-color: #fff; color: var(--navy-900); }
+.vband__toggle:active { transform: scale(.94); }
+.vband__toggle .ico { width: 18px; height: 18px; stroke-width: 2.1; }
+.vband__toggle .ico--play, .vband.is-stopped .vband__toggle .ico--pause { display: none; }
+.vband.is-stopped .vband__toggle .ico--play { display: block; }
+
+/* --------------------------------------------------------------------------
    Hero
    -------------------------------------------------------------------------- */
 .hero {
