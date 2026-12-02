@@ -17,7 +17,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400..700&display=swap">
-  <link rel="preload" as="image" href="https://safaiwale.in/wp-content/uploads/2024/12/kjb.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
 
   <script>document.documentElement.classList.add('js');</script>
@@ -62,6 +61,8 @@
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8.5 5.8v12.4a1 1 0 0 0 1.52.85l9.6-6.2a1 1 0 0 0 0-1.7l-9.6-6.2A1 1 0 0 0 8.5 5.8z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
     <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></symbol>
     <symbol id="skyline" viewBox="0 0 240 92">
@@ -140,8 +141,98 @@
 
   <main id="main">
 
+    <!-- ============ BANNER SLIDER ============ -->
+    <!-- Placeholder photos (Unsplash). To swap one, change the src and srcset of its <img>.
+         --pos sets the focal point on wide screens, --pos-sm on phones. -->
+    <section class="slider" id="top" aria-roledescription="carousel" aria-label="Featured services" data-slider>
+
+      <!-- Controls come first so keyboard users reach pause before the slides -->
+      <div class="slider__bar">
+        <div class="container slider__bar-inner">
+          <div class="slider__dots" role="group" aria-label="Choose a slide">
+            <button class="slider__dot is-active" type="button" aria-label="Slide 1: Home deep cleaning" aria-current="true" data-slider-dot><span class="slider__dot-bar"><span class="slider__dot-fill"></span></span></button>
+            <button class="slider__dot" type="button" aria-label="Slide 2: Sofa and carpet cleaning" data-slider-dot><span class="slider__dot-bar"><span class="slider__dot-fill"></span></span></button>
+            <button class="slider__dot" type="button" aria-label="Slide 3: Office and commercial cleaning" data-slider-dot><span class="slider__dot-bar"><span class="slider__dot-fill"></span></span></button>
+          </div>
+          <p class="slider__count" aria-hidden="true"><b data-slider-count>01</b> / 03</p>
+          <div class="slider__nav">
+            <button class="slider__btn" type="button" aria-label="Pause slideshow" data-slider-toggle>
+              <svg class="ico ico--pause"><use href="#i-pause"/></svg>
+              <svg class="ico ico--play"><use href="#i-play"/></svg>
+            </button>
+            <button class="slider__btn" type="button" aria-label="Previous slide" data-slider-prev><svg class="ico ico--back"><use href="#i-arrow"/></svg></button>
+            <button class="slider__btn" type="button" aria-label="Next slide" data-slider-next><svg class="ico"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider__track" aria-live="off" data-slider-track>
+
+        <div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3" data-slide>
+          <div class="slide__media slide__media--flip" style="--pos: 42% 18%; --pos-sm: 40% 20%">
+            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1920&q=70"
+                 srcset="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=640&q=70 640w,
+                         https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1080&q=70 1080w,
+                         https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1600&q=70 1600w,
+                         https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=2400&q=70 2400w"
+                 sizes="100vw" alt="A cleaner in gloves and a face mask wiping down a window" width="1920" height="1280" fetchpriority="high">
+          </div>
+          <div class="container slide__content">
+            <p class="slide__eyebrow"><span class="pill__dot"></span>Home deep cleaning</p>
+            <h2 class="slide__title">Every room, every corner, <span>deep cleaned</span></h2>
+            <p class="slide__text">Kitchens, bathrooms, floors and fittings, cleaned top to bottom by trained professionals. Home cleaning from ₹2,500.</p>
+            <div class="slide__actions">
+              <a class="btn btn--primary" href="#quote">Get a free quote</a>
+              <a class="btn btn--outline-light" href="#pricing">See prices</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3" data-slide inert>
+          <div class="slide__media" style="--pos: 50% 0%; --pos-sm: 74% 0%">
+            <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1920&q=70"
+                 srcset="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=640&q=70 640w,
+                         https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1080&q=70 1080w,
+                         https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1600&q=70 1600w,
+                         https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=2400&q=70 2400w"
+                 sizes="100vw" alt="A vacuum cleaner lifting confetti from a grey carpet" width="1920" height="1440" loading="lazy" decoding="async">
+          </div>
+          <div class="container slide__content">
+            <p class="slide__eyebrow"><span class="pill__dot"></span>Sofa and carpet cleaning</p>
+            <h2 class="slide__title">Sofas and carpets, <span>fresh again</span></h2>
+            <p class="slide__text">Dust, stains and odours lifted from sofas, carpets and mattresses, right at your doorstep.</p>
+            <div class="slide__actions">
+              <a class="btn btn--primary" href="#quote">Get a free quote</a>
+              <a class="btn btn--outline-light" href="#pricing">Calculate your price</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3" data-slide inert>
+          <div class="slide__media" style="--pos: 50% 50%; --pos-sm: 62% 50%">
+            <img src="https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?auto=format&fit=crop&w=1920&q=70"
+                 srcset="https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?auto=format&fit=crop&w=640&q=70 640w,
+                         https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?auto=format&fit=crop&w=1080&q=70 1080w,
+                         https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?auto=format&fit=crop&w=1600&q=70 1600w,
+                         https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?auto=format&fit=crop&w=2400&q=70 2400w"
+                 sizes="100vw" alt="A cleaner mopping the floor of an office lobby" width="1920" height="1280" loading="lazy" decoding="async">
+          </div>
+          <div class="container slide__content">
+            <p class="slide__eyebrow"><span class="pill__dot"></span>Office and commercial cleaning</p>
+            <h2 class="slide__title">Workplaces that <span>stay spotless</span></h2>
+            <p class="slide__text">Daily, weekly or monthly cleaning for offices, restaurants, hotels and showrooms, on a schedule that suits you.</p>
+            <div class="slide__actions">
+              <a class="btn btn--primary" href="#quote">Get a free quote</a>
+              <a class="btn btn--wa" href="https://wa.me/919773813546" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
+    <section class="hero">
       <div class="hero__blob hero__blob--a" aria-hidden="true"></div>
       <div class="hero__blob hero__blob--b" aria-hidden="true"></div>
 
@@ -202,7 +293,7 @@
 
         <div class="hero__visual" data-anim style="--d:.15s" data-tilt>
           <div class="hero__photo">
-            <img src="https://safaiwale.in/wp-content/uploads/2024/12/kjb.webp" alt="A Safaiwale team of three cleaning a bright living room with gloves and supplies" width="1280" height="720" fetchpriority="high">
+            <img src="https://safaiwale.in/wp-content/uploads/2024/12/kjb.webp" alt="A Safaiwale team of three cleaning a bright living room with gloves and supplies" width="1280" height="720">
           </div>
 
           <div class="float float--quote" data-depth="18">

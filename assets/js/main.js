@@ -575,6 +575,106 @@
   })();
 
   /* ------------------------------------------------------------------------
+     Banner slider: crossfade, autoplay, swipe and keyboard
+     The active dot's fill animation is the autoplay timer: when it ends we
+     move on, and pausing the animation pauses the slider exactly in step.
+     ------------------------------------------------------------------------ */
+  (() => {
+    const root = $('[data-slider]');
+    if (!root) return;
+    const slides = $$('[data-slide]', root);
+    const dots = $$('[data-slider-dot]', root);
+    const track = $('[data-slider-track]', root);
+    const count = $('[data-slider-count]', root);
+    const toggle = $('[data-slider-toggle]', root);
+    if (slides.length < 2) return;
+
+    let index = 0;
+    let stopped = false;
+    const holds = new Set();
+    const auto = !reduced;
+
+    function sync() {
+      const paused = stopped || holds.size > 0;
+      root.classList.toggle('is-paused', paused);
+      root.classList.toggle('is-stopped', stopped);
+      track.setAttribute('aria-live', auto && !paused ? 'off' : 'polite');
+      toggle.setAttribute('aria-label', stopped ? 'Play slideshow' : 'Pause slideshow');
+    }
+
+    function go(to) {
+      const next = (to + slides.length) % slides.length;
+      if (next === index) return;
+      slides[index].classList.remove('is-active');
+      slides[index].inert = true;
+      dots[index].classList.remove('is-active');
+      dots[index].removeAttribute('aria-current');
+      index = next;
+      slides[index].classList.add('is-active');
+      slides[index].inert = false;
+      dots[index].classList.add('is-active');
+      dots[index].setAttribute('aria-current', 'true');
+      if (count) count.textContent = String(index + 1).padStart(2, '0');
+    }
+
+    const hold = (key, on) => { if (on) holds.add(key); else holds.delete(key); sync(); };
+
+    $('[data-slider-prev]', root).addEventListener('click', () => go(index - 1));
+    $('[data-slider-next]', root).addEventListener('click', () => go(index + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+    });
+
+    // Swipe on touch and pen. touch-action: pan-y keeps vertical scrolling.
+    let x0 = null;
+    let y0 = 0;
+    root.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') return;
+      x0 = e.clientX; y0 = e.clientY;
+    });
+    root.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      const dy = e.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.2) go(index + (dx < 0 ? 1 : -1));
+    });
+    root.addEventListener('pointercancel', () => { x0 = null; });
+
+    if (!auto) {
+      // Reduced motion: no autoplay, so no pause button either
+      toggle.hidden = true;
+      sync();
+      return;
+    }
+
+    root.classList.add('is-auto');
+    root.addEventListener('animationend', (e) => {
+      if (e.animationName === 'slider-fill' && e.target.closest('.slider__dot') === dots[index]) go(index + 1);
+    });
+
+    toggle.addEventListener('click', () => { stopped = !stopped; sync(); });
+
+    // Hold while a mouse hovers, while keyboard focus is inside,
+    // while the tab is hidden and while the slider is scrolled out of view.
+    if (finePointer) {
+      root.addEventListener('pointerenter', () => hold('hover', true));
+      root.addEventListener('pointerleave', () => hold('hover', false));
+    }
+    root.addEventListener('focusin', (e) => hold('focus', e.target.matches(':focus-visible')));
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) hold('focus', false); });
+    document.addEventListener('visibilitychange', () => hold('tab', document.hidden));
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => hold('view', !entry.isIntersecting)).observe(root);
+    }
+
+    sync();
+  })();
+
+  /* ------------------------------------------------------------------------
      Small things
      ------------------------------------------------------------------------ */
   const year = $('[data-year]');
