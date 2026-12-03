@@ -188,18 +188,13 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 .header.is-stuck { border-bottom-color: var(--line); box-shadow: 0 8px 24px -18px rgba(14, 27, 54, .35); }
 .header__inner { height: var(--header-h); display: flex; align-items: center; gap: 24px; }
 
-.logo { display: inline-flex; align-items: center; gap: 10px; flex: none; }
-.logo__mark {
-  width: 38px; height: 38px; border-radius: 12px;
-  display: grid; place-items: center;
-  background: linear-gradient(140deg, var(--green-500), var(--green-700));
-  color: #fff;
-  box-shadow: 0 6px 14px -6px rgba(45, 122, 23, .8);
-}
-.logo__mark .ico { width: 20px; height: 20px; transition: transform .6s var(--spring); }
-.logo:hover .logo__mark .ico { transform: rotate(90deg) scale(1.1); }
-.logo__word { font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: -.03em; color: var(--navy-900); }
-.logo--light .logo__word { color: #fff; }
+.logo { display: inline-flex; align-items: center; flex: none; }
+/* Logo artwork lifted from Safaiwale's own posters (assets/img/logo.png, transparent) */
+.logo__img { height: 50px; width: auto; transition: transform .5s var(--spring); }
+.logo:hover .logo__img { transform: rotate(-2deg) scale(1.03); }
+/* On dark backgrounds the logo sits on a white tile so its colours stay true */
+.logo--tile { padding: 10px 16px 8px; border-radius: var(--r-md); background: #fff; box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .5); }
+.logo--tile .logo__img { height: 54px; }
 
 .nav { margin-inline: auto; }
 .nav__list { display: flex; gap: 4px; }
@@ -1328,7 +1323,7 @@ html:not(.js) .slider__bar { display: none; }
 
 @media (max-width: 600px) {
   .topbar { font-size: 12.5px; }
-  .logo__word { font-size: 22px; }
+  .logo__img { height: 42px; }
   .hero__title .hl { white-space: normal; }
   .quickbar { grid-template-columns: 1fr; padding: 6px; }
   .quickbar__field + .quickbar__field { border-left: 0; border-top: 1px solid var(--line); }
